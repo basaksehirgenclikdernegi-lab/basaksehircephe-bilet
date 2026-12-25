@@ -157,6 +157,7 @@
     <div id="durum" class="mac gizli"><b id="macAdi"></b>
       <div id="geriSayim" class="gizli" style="text-align:center;margin:10px 0 8px"><div style="font-size:11.5px;letter-spacing:.5px;color:#b9c4dc">MAÇA KALAN SÜRE</div><div id="gsT" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:700;color:#f26522;margin:4px 0 2px;letter-spacing:1px;font-variant-numeric:tabular-nums">00:00:00:00</div><div style="font-size:11px;color:#b9c4dc;display:flex;justify-content:center;gap:24px"><span>GÜN</span><span>SAAT</span><span>DK</span><span>SN</span></div></div>
       <span id="sayac"></span><div id="not" style="margin-top:6px"></div></div>
+    <div id="macBitti" class="mac gizli" style="text-align:center"><b>Yeni maç için kayıtlar henüz açılmadı</b><div style="margin-top:4px;color:#b9c4dc;font-size:13px">Bilet duyurusu için Instagram'dan @basaksehircephee hesabımızı takip edin.</div></div>
     <div id="kapali" class="kapali gizli"></div>
 
     <form id="form" class="gizli" novalidate>
@@ -539,7 +540,9 @@
       $('durum').classList.remove('gizli');
       $('macAdi').textContent = d.mac;
       geriSayimKur(d.mac);
-      $('durum').classList.toggle('gizli', !!GS_ZAMAN && GS_ZAMAN <= Date.now());
+      var bitti = !!GS_ZAMAN && GS_ZAMAN <= Date.now();
+      $('durum').classList.toggle('gizli', bitti);
+      $('macBitti').classList.toggle('gizli', !bitti);
       $('sayac').textContent = 'Kayıtlı: ' + d.sayi + (d.kontenjan ? ' / ' + d.kontenjan : '') + ' kişi';
       $('not').textContent = d.not || '';
       var refler = d.referanslar || [];
