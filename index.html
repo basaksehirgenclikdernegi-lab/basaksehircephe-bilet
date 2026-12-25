@@ -518,8 +518,8 @@
     var kutu = $('geriSayim'); if (!kutu || !GS_ZAMAN) return;
     var ms = GS_ZAMAN - Date.now();
     var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
-    if (ms <= 0) { $('gsT').textContent = 'Maç başladı'; $('gsT').style.fontSize = '22px'; if (GS_TIMER) { clearInterval(GS_TIMER); GS_TIMER = null; } return; }
-    $('gsT').style.fontSize = '34px';
+    if (ms <= 0) { kutu.classList.add('gizli'); if (GS_TIMER) { clearInterval(GS_TIMER); GS_TIMER = null; } return; }
+    kutu.classList.remove('gizli');
     $('gsT').textContent = p2(Math.floor(ms / 864e5)) + ':' + p2(Math.floor(ms % 864e5 / 36e5)) + ':' + p2(Math.floor(ms % 36e5 / 6e4)) + ':' + p2(Math.floor(ms % 6e4 / 1e3));
   }
   function geriSayimKur(macAdi) {
