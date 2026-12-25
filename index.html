@@ -539,6 +539,7 @@
       $('durum').classList.remove('gizli');
       $('macAdi').textContent = d.mac;
       geriSayimKur(d.mac);
+      $('durum').classList.toggle('gizli', !!GS_ZAMAN && GS_ZAMAN <= Date.now());
       $('sayac').textContent = 'Kayıtlı: ' + d.sayi + (d.kontenjan ? ' / ' + d.kontenjan : '') + ' kişi';
       $('not').textContent = d.not || '';
       var refler = d.referanslar || [];
